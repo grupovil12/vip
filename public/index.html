@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grupo VIP</title>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+
+fbq('init', '2036397443882964');
+fbq('track', 'PageView');
+</script>
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2036397443882964&ev=PageView&noscript=1"/>
+</noscript>
+<!-- End Meta Pixel Code -->
+
+<style>
+    :root {
+        --roxo-escuro: #12091f;
+        --roxo: #2d1650;
+        --roxo-claro: #4b2a82;
+        --dourado: #FFD700;
+        --texto: #e8e6f0;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Poppins", system-ui, Arial, sans-serif;
+        color: var(--texto);
+        text-align: center;
+        background: linear-gradient(-45deg, var(--roxo-escuro), var(--roxo), #1a0f2e);
+        background-size: 300% 300%;
+        animation: fundo 18s ease infinite;
+        overflow-x: hidden;
+    }
+
+    @keyframes fundo {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .titulo-topo {
+        position: absolute;
+        top: 24%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(1.05);
+        font-weight: 900;
+        white-space: nowrap;
+        letter-spacing: 3px;
+        color: var(--dourado);
+        text-shadow:
+            0 0 10px rgba(255,215,0,.7),
+            0 0 25px rgba(255,215,0,.6),
+            0 0 45px rgba(255,215,0,.45);
+        font-size: clamp(3rem, 14vw, 6rem);
+    }
+
+    .conteudo {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 180px 16px 32px;
+    }
+
+    .valor {
+        font-size: clamp(2.8rem, 10vw, 4rem);
+        font-weight: 900;
+        color: var(--dourado);
+        margin-bottom: 24px;
+        animation: pulse 2.6s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+        100% { transform: scale(1); }
+    }
+
+    .area-pix {
+        width: 100%;
+        max-width: 420px;
+        padding: 18px;
+        border-radius: 14px;
+        background: linear-gradient(
+            135deg,
+            rgba(75, 42, 130, 0.35),
+            rgba(45, 22, 80, 0.35)
+        );
+        border: 1px solid rgba(255, 215, 0, 0.25);
+        margin-bottom: 20px;
+    }
+
+    .texto-pix {
+        font-size: 1.05rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    button, .botao-link {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        padding: 18px;
+        border-radius: 14px;
+        border: none;
+        font-size: 1.1rem;
+        font-weight: 700;
+        cursor: pointer;
+        color: #fff;
+        background: linear-gradient(135deg, #FFD700, #e6c200);
+        box-shadow: 0 10px 22px rgba(255,215,0,0.6);
+        text-shadow: 1px 1px 2px black, -1px -1px 2px black;
+        transition: 0.25s;
+        margin: 0 auto 12px;
+        text-decoration: none;
+        font-family: inherit;
+    }
+
+    button:hover, .botao-link:hover {
+        transform: translateY(-2px) scale(1.02);
+        filter: brightness(1.2);
+        box-shadow: 0 16px 32px rgba(255,215,0,0.8);
+    }
+
+    button:disabled {
+        cursor: wait;
+        opacity: .75;
+        transform: none;
+    }
+
+    #mensagem-copiado {
+        min-height: 24px;
+        font-size: 0.95rem;
+        color: var(--dourado);
+        opacity: 1;
+        margin: 0 auto 10px;
+        max-width: 420px;
+    }
+
+    .codigo-gerado {
+        display: none;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto 16px;
+    }
+
+    .codigo-gerado textarea {
+        width: 100%;
+        min-height: 105px;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid rgba(255,215,0,.4);
+        background: rgba(0,0,0,.25);
+        color: white;
+        resize: vertical;
+        overflow-wrap: anywhere;
+    }
+
+    .aviso {
+        font-size: 0.9rem;
+        color: #d6d2e5;
+        max-width: 420px;
+    }
+
+    @media (max-height: 700px) {
+        .titulo-topo { top: 15%; font-size: clamp(2.6rem, 11vw, 4.5rem); }
+        .conteudo { padding-top: 125px; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="titulo-topo">GRUPO VIP</div>
+
+<main class="conteudo">
+    <div class="valor">R$ 15,00</div>
+
+    <div class="area-pix">
+        <div class="texto-pix">
+            Clique no botão abaixo para gerar uma cobrança Pix nova.
+        </div>
+    </div>
+
+    <button id="botao-pix" type="button" onclick="gerarECopiarPix()">
+        📋 GERAR E COPIAR PIX
+    </button>
+
+    <div id="mensagem-copiado" role="status" aria-live="polite"></div>
+
+    <div class="codigo-gerado" id="area-codigo">
+        <p>Se a cópia automática não funcionar, copie o código abaixo:</p>
+        <textarea id="codigo-pix" readonly aria-label="Código Pix Copia e Cola"></textarea>
+        <button type="button" onclick="copiarCodigoExibido()">📋 COPIAR CÓDIGO PIX</button>
+    </div>
+
+    <a class="botao-link" href="https://t.me/Subscribehere6" target="_blank" rel="noopener noreferrer">
+        📨 ENVIAR COMPROVANTE
+    </a>
+
+    <div class="aviso">
+        Após o pagamento, envie o comprovante para liberar o acesso.
+    </div>
+</main>
+
+<script>
+async function gerarECopiarPix() {
+    const botao = document.getElementById("botao-pix");
+    const mensagem = document.getElementById("mensagem-copiado");
+    const areaCodigo = document.getElementById("area-codigo");
+    const campoCodigo = document.getElementById("codigo-pix");
+
+    botao.disabled = true;
+    botao.innerText = "⏳ GERANDO PIX...";
+    mensagem.innerText = "";
+    areaCodigo.style.display = "none";
+    campoCodigo.value = "";
+
+    try {
+        const resposta = await fetch("/.netlify/functions/gerar-pix", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({})
+        });
+
+        const dados = await resposta.json().catch(() => ({}));
+
+        if (!resposta.ok) {
+            throw new Error(dados.error || "Não foi possível gerar o Pix.");
+        }
+
+        if (!dados.pixCopiaECola) {
+            throw new Error("A Paguezy não retornou o código Pix.");
+        }
+
+        campoCodigo.value = dados.pixCopiaECola;
+
+        try {
+            if (!navigator.clipboard || !window.isSecureContext) {
+                throw new Error("Área de transferência indisponível.");
+            }
+            await navigator.clipboard.writeText(dados.pixCopiaECola);
+            mensagem.innerText = "✅ Pix novo gerado e copiado com sucesso!";
+            botao.innerText = "📋 GERAR OUTRO PIX";
+        } catch (erroCopia) {
+            areaCodigo.style.display = "block";
+            mensagem.innerText = "Pix gerado! Use o botão abaixo para copiar o código.";
+            botao.innerText = "📋 GERAR OUTRO PIX";
+        }
+
+        if (dados.paymentUrl) {
+            const link = document.createElement("a");
+            link.href = new URL(dados.paymentUrl, "https://paguezy.com").href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.innerText = "Abrir página de pagamento";
+            link.style.display = "block";
+            link.style.color = "#FFD700";
+            link.style.margin = "8px auto 14px";
+            link.id = "link-pagamento";
+
+            const anterior = document.getElementById("link-pagamento");
+            if (anterior) anterior.remove();
+            mensagem.insertAdjacentElement("afterend", link);
+        }
+
+    } catch (erro) {
+        mensagem.innerText = erro.message || "Erro ao gerar Pix. Tente novamente.";
+        botao.innerText = "🔄 TENTAR NOVAMENTE";
+    } finally {
+        botao.disabled = false;
+    }
+}
+
+async function copiarCodigoExibido() {
+    const campo = document.getElementById("codigo-pix");
+    const mensagem = document.getElementById("mensagem-copiado");
+
+    try {
+        await navigator.clipboard.writeText(campo.value);
+        mensagem.innerText = "✅ Código Pix copiado!";
+    } catch (erro) {
+        campo.focus();
+        campo.select();
+        const copiou = document.execCommand("copy");
+        mensagem.innerText = copiou
+            ? "✅ Código Pix copiado!"
+            : "Selecione o código e copie manualmente.";
+    }
+}
+</script>
+
+</body>
+</html>
