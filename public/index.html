@@ -18,8 +18,10 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '2036397443882964');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2036397443882964&ev=PageView&noscript=1"/></noscript>
+<noscript>
+<img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=2036397443882964&ev=PageView&noscript=1"/>
+</noscript>
 <!-- End Meta Pixel Code -->
 
 <style>
@@ -76,6 +78,8 @@ body {
 }
 
 .valor {
+    position: relative;
+    top: -20px;
     font-size: clamp(3.2rem, 12vw, 4.8rem);
     font-weight: 900;
     color: var(--dourado);
@@ -240,9 +244,6 @@ async function gerarECopiarPix() {
     areaCodigo.style.display = "none";
     campoCodigo.value = "";
 
-    const linkAnterior = document.getElementById("link-pagamento");
-    if (linkAnterior) linkAnterior.remove();
-
     try {
         const resposta = await fetch("/.netlify/functions/gerar-pix", {
             method: "POST",
@@ -278,21 +279,6 @@ async function gerarECopiarPix() {
             areaCodigo.style.display = "block";
             mensagem.innerText = "Pix gerado! Use o botão abaixo para copiar o código.";
             botao.innerText = "📋 GERAR OUTRO PIX";
-        }
-
-        if (dados.paymentUrl) {
-            const link = document.createElement("a");
-
-            link.href = dados.paymentUrl;
-            link.target = "_blank";
-            link.rel = "noopener noreferrer";
-            link.innerText = "Abrir página de pagamento";
-            link.style.display = "block";
-            link.style.color = "#FFD700";
-            link.style.margin = "8px auto 14px";
-            link.id = "link-pagamento";
-
-            mensagem.insertAdjacentElement("afterend", link);
         }
 
     } catch (erro) {
